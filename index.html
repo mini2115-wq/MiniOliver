@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>不規則動詞三態練習</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1f5f8b">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="動詞三態">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<script>
+/* 在 LINE 內建瀏覽器開啟時，自動改用手機預設瀏覽器（才能使用麥克風） */
+(function(){try{if(/\bLine\//i.test(navigator.userAgent)){var u=new URL(location.href);if(!u.searchParams.has('openExternalBrowser')){u.searchParams.set('openExternalBrowser','1');location.replace(u.toString())}}}catch(e){}})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800&family=Noto+Sans+TC:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:#f4f7fa;--card:#fff;--ink:#1c2830;--mute:#5b6a74;--line:#dbe2e8;--acc:#e4572e;--acc2:#1f5f8b;--ok:#17924c;--bad:#cf2f5f;--okbg:#e2f6ea;--badbg:#fde6ee;--aaa:#e9edf1;--aba:#d4edcd;--abb:#cfe3f4;--abc:#f6cd9f}
+@media (prefers-color-scheme:dark){:root{--bg:#10171c;--card:#1a232a;--ink:#e7edf1;--mute:#9babb5;--line:#2c3740;--acc:#ff7a52;--acc2:#7fb8e0;--ok:#4cd087;--bad:#ff6f98;--okbg:#173626;--badbg:#3d1a27;--aaa:#27313a;--aba:#22402a;--abb:#1d3448;--abc:#4a321e}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--acc2);outline-offset:2px}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--acc2);color:#fff;position:sticky;top:0;z-index:5}
+@media (prefers-color-scheme:dark){header{background:#123a56}}
+header .wrap{display:flex;align-items:center;gap:12px;min-height:60px}
+header h1{font:900 19px/1.1 "Noto Sans TC",sans-serif;margin:0;flex:1}
+header h1 small{display:block;font:600 12px Nunito,sans-serif;opacity:.8;margin-top:2px}
+nav{display:flex;gap:6px}
+nav button{border:0;background:rgba(255,255,255,.14);color:#fff;border-radius:10px;padding:0 16px;min-height:44px;font-weight:700}
+nav button[aria-current=true]{background:#fff;color:var(--acc2)}
+@media (prefers-color-scheme:dark){nav button[aria-current=true]{color:#123a56}}
+.banner{background:#fff4d6;color:#5a4300;font-size:14px;padding:10px 0}
+@media (prefers-color-scheme:dark){.banner{background:#3b3010;color:#ffe7a3}}
+</style>
+<header><div class="wrap">
+  <h1>不規則動詞三態<small>Irregular Verbs</small></h1>
+  <nav><button data-go="learn" aria-current="true">學習</button><button data-go="setup">考試</button></nav>
+</div></header>
+<div class="banner" id="banner" hidden><div class="wrap" id="bannerText"></div></div>
+
+<style>
+main{padding:18px 0 48px}
+.install{display:flex;align-items:center;gap:12px;background:var(--card);border:2px solid var(--acc2);border-radius:16px;padding:10px 8px 10px 12px;margin-bottom:14px}
+.install img{border-radius:12px;flex:none}
+.install .it{flex:1;display:grid;font-size:13px;color:var(--mute);line-height:1.4}
+.install .it b{font-size:16px;color:var(--ink)}
+.install .ib{border:0;background:var(--acc2);color:#fff;border-radius:12px;min-height:44px;padding:0 16px;font-weight:800}
+.install .ix{border:0;background:none;width:44px;height:44px;font-size:24px;color:var(--mute)}
+@media (display-mode:standalone){.install{display:none!important}}
+body{padding-bottom:env(safe-area-inset-bottom)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:2px solid var(--line);background:var(--card);border-radius:999px;padding:0 14px;min-height:40px;font-weight:700;font-size:15px}
+.chip[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+.chip .n{opacity:.6;font-weight:600;margin-left:4px}
+.tools{display:flex;gap:10px;align-items:center;margin:14px 0 10px;flex-wrap:wrap}
+.search{flex:1 1 180px;border:2px solid var(--line);background:var(--card);border-radius:12px;padding:0 12px;min-height:44px;font-size:16px}
+.toggle{display:flex;align-items:center;gap:8px;font-weight:700;font-size:15px;min-height:44px}
+.toggle input{width:20px;height:20px;accent-color:var(--acc)}
+.colhead{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) 44px;gap:6px;font-size:13px;color:var(--mute);font-weight:700;padding:4px 12px}
+#list{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) 44px;gap:2px 6px;align-items:center;background:var(--card);border-radius:12px;padding:8px 6px 8px 12px;border-left:6px solid var(--gc)}
+.g-AAA{--gc:var(--aaa)}.g-ABA{--gc:var(--aba)}.g-ABB{--gc:var(--abb)}.g-ABC{--gc:var(--abc)}
+.row .zh{grid-column:1/4;font-size:13px;color:var(--mute);font-family:"Noto Sans TC",sans-serif}
+.row .zh b{display:inline-block;background:var(--gc);color:var(--ink);border-radius:6px;padding:0 6px;margin-right:6px;font:800 11px Nunito,sans-serif}
+.row .f{font-size:17px;font-weight:800;overflow-wrap:anywhere;line-height:1.25}
+.row .f.hid{color:transparent;background:var(--aaa);border-radius:6px;user-select:none}
+.row.show .f.hid{color:inherit;background:none}
+.row .spk{grid-column:4;grid-row:1/3}
+.spk{width:44px;height:44px;border-radius:50%;border:0;background:var(--aaa);display:grid;place-items:center}
+.spk svg{width:22px;height:22px}
+.empty{padding:30px;text-align:center;color:var(--mute);background:var(--card);border-radius:12px}
+</style>
+<main class="wrap">
+<section id="v-learn">
+  <div class="install" id="install" hidden>
+    <img src="icon-192.png" alt="" width="52" height="52">
+    <div class="it"><b>安裝到手機桌面</b><span id="installText"></span></div>
+    <button class="ib" id="installBtn" hidden>安裝</button>
+    <button class="ix" id="installX" aria-label="關閉">×</button>
+  </div>
+  <div class="chips" id="lgroups"></div>
+  <div class="tools">
+    <input class="search" id="search" type="search" placeholder="搜尋英文或中文" autocomplete="off" autocapitalize="off" spellcheck="false">
+    <label class="toggle"><input type="checkbox" id="hide"> 遮住過去式／分詞</label>
+  </div>
+  <div class="colhead"><span>原形</span><span>過去式</span><span>過去分詞</span><span></span></div>
+  <ul id="list"></ul>
+</section>
+
+<style>
+.panel{background:var(--card);border-radius:16px;padding:18px;margin-bottom:14px}
+.panel h2{font:900 17px "Noto Sans TC",sans-serif;margin:0 0 10px}
+.panel p.note{font-size:14px;color:var(--mute);margin:8px 0 0}
+.seg{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px}
+.seg label{display:flex;align-items:center;justify-content:center;gap:8px;border:2px solid var(--line);border-radius:12px;min-height:48px;font-weight:700;padding:4px 10px;text-align:center}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg label:has(input:checked){border-color:var(--acc);background:color-mix(in srgb,var(--acc) 12%,transparent)}
+.seg label:has(input:focus-visible){outline:3px solid var(--acc2)}
+.countrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.countrow input{width:96px;border:2px solid var(--line);background:var(--bg);border-radius:12px;min-height:48px;text-align:center;font-size:20px;font-weight:800}
+.big{width:100%;border:0;border-radius:14px;min-height:56px;background:var(--acc);color:#fff;font:900 19px "Noto Sans TC",sans-serif}
+.big:disabled{opacity:.4}
+</style>
+<section id="v-setup" hidden>
+  <div class="panel">
+    <h2>你的名字</h2>
+    <input id="uname" class="search" style="width:100%" maxlength="20" placeholder="例如：王小明（成績傳到 LINE 時會顯示）" autocomplete="off">
+  </div>
+  <div class="panel">
+    <h2>考試範圍</h2>
+    <div class="seg" id="sgroups"></div>
+    <label class="toggle" style="margin-top:8px"><input type="checkbox" id="onlyWrong"> 只考錯題本（<span id="wrongN">0</span> 個）</label>
+  </div>
+  <div class="panel">
+    <h2>題型</h2>
+    <div class="seg">
+      <label><input type="radio" name="mode" value="spell" checked>拼寫</label>
+      <label><input type="radio" name="mode" value="speak">發音</label>
+      <label><input type="radio" name="mode" value="mix">混合</label>
+    </div>
+    <p class="note" id="srNote"></p>
+  </div>
+  <div class="panel" id="hintPanel">
+    <h2>拼寫題提示</h2>
+    <div class="seg">
+      <label><input type="radio" name="hint" value="base" checked>給中文＋原形</label>
+      <label><input type="radio" name="hint" value="zh">只給中文（三態都寫）</label>
+    </div>
+  </div>
+  <div class="panel">
+    <h2>題數</h2>
+    <div class="countrow">
+      <input id="count" type="number" min="1" inputmode="numeric" value="10" aria-label="題數">
+      <button class="chip" data-n="10">10</button><button class="chip" data-n="20">20</button><button class="chip" data-n="30">30</button><button class="chip" data-n="all">全部</button>
+    </div>
+    <p class="note" id="poolNote"></p>
+  </div>
+  <button class="big" id="start">開始考試</button>
+</section>
+
+<style>
+.prog{display:flex;align-items:center;gap:12px;margin-bottom:14px;font-weight:800}
+.bar{flex:1;height:10px;background:var(--line);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--acc);width:0;transition:width .3s}
+.qcard{background:var(--card);border-radius:20px;padding:22px 18px;border-top:10px solid var(--gc)}
+.qtag{font-size:13px;color:var(--mute);font-weight:700}
+.qzh{font:900 clamp(34px,9vw,48px)/1.1 "Noto Sans TC",sans-serif;margin:6px 0 18px}
+.fields{display:grid;gap:12px}
+.fields label{display:grid;gap:4px;font-size:14px;font-weight:700;color:var(--mute)}
+.fields input,.given{border:2px solid var(--line);background:var(--bg);border-radius:12px;min-height:54px;padding:0 14px;font-size:22px;font-weight:800;color:var(--ink)}
+.given{display:flex;align-items:center;background:transparent;border-style:dashed}
+.fields input.ok{border-color:var(--ok);background:var(--okbg)}
+.fields input.bad{border-color:var(--bad);background:var(--badbg)}
+.fix{font-size:15px;color:var(--bad);font-weight:800}
+.fix.ok{color:var(--ok)}
+.acts{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+.acts button{flex:1 1 120px;min-height:52px;border-radius:14px;font-weight:800;font-size:17px}
+.primary{border:0;background:var(--acc);color:#fff}
+.ghost{border:2px solid var(--line);background:transparent}
+.say3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:14px}
+.say3 span{text-align:center;font-size:clamp(18px,5.4vw,26px);font-weight:800;border:2px solid var(--line);border-radius:12px;padding:12px 4px;overflow-wrap:anywhere}
+.say3 span.ok{border-color:var(--ok);background:var(--okbg)}
+.say3 span.bad{border-color:var(--bad);background:var(--badbg)}
+.mic{display:grid;place-items:center;margin:6px auto 4px;width:96px;height:96px;border-radius:50%;border:0;background:var(--acc);color:#fff}
+.mic svg{width:42px;height:42px}
+.mic.on{animation:pulse 1.2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--acc) 55%,transparent)}100%{box-shadow:0 0 0 24px transparent}}
+.center{text-align:center}
+.heard{min-height:52px;text-align:center;font-size:15px;color:var(--mute);margin-top:6px}
+.heard b{color:var(--ink)}
+.linkbtn{display:block;margin:4px auto 0;border:0;background:none;color:var(--acc2);text-decoration:underline;font-weight:700;min-height:44px;font-size:15px}
+.dict{margin-top:10px;border:2px dashed var(--line);border-radius:14px;padding:12px}
+.dict p{margin:0 0 10px;font-size:14px;color:var(--mute)}
+.drow{display:flex;gap:8px}
+.drow input{flex:1;border:2px solid var(--line);background:var(--bg);border-radius:12px;min-height:50px;padding:0 12px;font-size:18px;font-weight:700}
+.drow button{border-radius:12px;min-height:50px;padding:0 18px;font-weight:800}
+.verdict{font:900 20px "Noto Sans TC",sans-serif;margin-top:14px;text-align:center}
+.verdict.ok{color:var(--ok)}.verdict.bad{color:var(--bad)}
+</style>
+<section id="v-quiz" hidden>
+  <div class="prog"><span id="pnum">1 / 10</span><div class="bar"><i id="pbar"></i></div><span id="pscore">0 分</span></div>
+  <div id="qbox"></div>
+</section>
+
+<style>
+.score{background:var(--acc2);color:#fff;border-radius:20px;padding:26px 20px;text-align:center}
+@media (prefers-color-scheme:dark){.score{background:#123a56}}
+.score .pct{font:900 64px/1 Nunito,sans-serif}
+.score p{margin:8px 0 0;font-weight:700;opacity:.9}
+.line{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:14px;min-height:56px;border-radius:14px;background:#06c755;color:#fff;text-decoration:none;font:900 18px "Noto Sans TC",sans-serif}
+.line svg{width:26px;height:26px}
+.lnote{font-size:13px;color:var(--mute);text-align:center;margin:6px 0 0}
+.wl{list-style:none;padding:0;margin:14px 0;display:grid;gap:6px}
+.wl li{display:grid;grid-template-columns:minmax(0,1fr) 44px;align-items:center;gap:8px;background:var(--card);border-radius:12px;padding:10px 8px 10px 14px;border-left:6px solid var(--gc)}
+.wl .t{font-weight:800;font-size:17px}
+.wl .s{font-size:13px;color:var(--mute)}
+.wl .s em{color:var(--bad);font-style:normal;font-weight:700}
+</style>
+<section id="v-result" hidden>
+  <div class="score"><div class="pct" id="rpct">0%</div><p id="rtxt"></p></div>
+  <a class="line" id="lineShare" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3C6.5 3 2 6.6 2 11c0 4 3.6 7.3 8.4 7.9.3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.5s5.9-3.5 8-6C21.4 14.3 22 12.7 22 11c0-4.4-4.5-8-10-8Z"/></svg>把成績傳到 LINE 群組</a>
+  <p class="lnote">按下後會打開 LINE，選擇要傳送的群組再按「傳送」即可。</p>
+  <h2 id="rwTitle" style="font:900 17px 'Noto Sans TC';margin:20px 0 0">需要再練習</h2>
+  <ul class="wl" id="rwrong"></ul>
+  <div class="acts">
+    <button class="primary" id="retryWrong">重考錯的題目</button>
+    <button class="ghost" id="again">再考一次</button>
+    <button class="ghost" data-go="learn">回學習</button>
+  </div>
+</section>
+</main>
+
+<script>
+{
+const RAW=`
+AAA|cost|cost|cost|花費
+AAA|hurt|hurt|hurt|傷害
+AAA|quit|quit|quit|放棄
+AAA|cut|cut|cut|切／剪
+AAA|let|let|let|讓
+AAA|read|read|read|讀
+AAA|hit|hit|hit|打擊
+AAA|put|put|put|放下
+AAA|set|set|set|設定
+AAA|fit|fit|fit|合身
+AAA|spread|spread|spread|傳／擴散
+ABA|become|became|become|變成
+ABA|come|came|come|來
+ABA|run|ran|run|跑
+ABB|sit|sat|sat|坐
+ABB|hold|held|held|握
+ABB|get|got|got|取得
+ABB|shine|shone|shone|發亮
+ABB|win|won|won|贏
+ABB|hang|hung|hung|掛
+ABB|dig|dug|dug|挖
+ABB|stick|stuck|stuck|黏
+ABB|feed|fed|fed|餵食
+ABB|lead|led|led|領導
+ABB|meet|met|met|見面
+ABB|shoot|shot|shot|射擊
+ABB|find|found|found|找到／發現
+ABB|light|lit|lit|點亮
+ABB|buy|bought|bought|買
+ABB|dream|dreamt|dreamt|夢
+ABB|learn|learnt|learnt|學
+ABB|mean|meant|meant|意思
+ABB|build|built|built|建築
+ABB|send|sent|sent|傳送
+ABB|spend|spent|spent|花錢／花時間
+ABB|smell|smelled|smelled|聞
+ABB|spell|spelled|spelled|拼字
+ABB|have|had|had|有
+ABB|hear|heard|heard|聽見
+ABB|lose|lost|lost|遺失
+ABB|make|made|made|做
+ABB|slide|slid|slid|滑
+ABB|bring|brought|brought|帶來
+ABB|leave|left|left|離開
+ABB|fight|fought|fought|打架／抵抗
+ABB|think|thought|thought|想／認為
+ABB|catch|caught|caught|抓／捕獲
+ABB|teach|taught|taught|教
+ABB|pay|paid|paid|付錢
+ABB|say|said|said|說
+ABB|sell|sold|sold|賣
+ABB|tell|told|told|告訴
+ABB|feel|felt|felt|感覺
+ABB|keep|kept|kept|保持
+ABB|sleep|slept|slept|睡覺
+ABB|sweep|swept|swept|掃除
+ABB|stand|stood|stood|站
+ABB|understand|understood|understood|了解
+ABB|lend|lent|lent|借出
+ABC|blow|blew|blown|吹
+ABC|draw|drew|drawn|畫
+ABC|drive|drove|driven|開車
+ABC|give|gave|given|給予
+ABC|grow|grew|grown|成長
+ABC|know|knew|known|知道
+ABC|rise|rose|risen|升高
+ABC|see|saw|seen|看見
+ABC|speak|spoke|spoken|說話
+ABC|wake|woke|woken|醒
+ABC|swim|swam|swum|游泳
+ABC|freeze|froze|frozen|凍結
+ABC|steal|stole|stolen|偷
+ABC|lie|lay|lain|躺
+ABC|shake|shook|shaken|搖晃
+ABC|show|showed|shown|展現
+ABC|take|took|taken|拿／取
+ABC|throw|threw|thrown|丟
+ABC|bite|bit|bitten|咬
+ABC|hide|hid|hidden|藏
+ABC|ride|rode|ridden|騎乘
+ABC|write|wrote|written|寫
+ABC|break|broke|broken|打破
+ABC|choose|chose|chosen|選擇
+ABC|fly|flew|flown|飛行
+ABC|bear|bore|born|忍受／生
+ABC|sink|sank|sunk|沉
+ABC|wear|wore|worn|穿
+ABC|am / is|was|been|是
+ABC|are|were|been|是
+ABC|eat|ate|eaten|吃
+ABC|fall|fell|fallen|落下
+ABC|forget|forgot|forgotten|忘記
+ABC|get|got|gotten|取得
+ABC|do|did|done|做／執行
+ABC|go|went|gone|去／離開
+ABC|begin|began|begun|開始
+ABC|drink|drank|drunk|喝
+ABC|ring|rang|rung|響鈴
+ABC|sing|sang|sung|唱
+ABC|swing|swung|swung|搖擺
+ABC|bend|bent|bent|彎曲`;
+const GN={AAA:'A-A-A',ABA:'A-B-A',ABB:'A-B-B',ABC:'A-B-C'};
+const V=RAW.trim().split('\n').map(l=>{const [g,b,p,pp,zh]=l.split('|').map(s=>s.trim());return{id:g+'-'+b,g,b,p,pp,zh}});
+const byId=Object.fromEntries(V.map(v=>[v.id,v]));
+
+/* 拼寫可接受的其他寫法 */
+const ALT={dreamt:['dreamed'],learnt:['learned'],smelled:['smelt'],spelled:['spelt'],lit:['lighted'],shone:['shined']};
+const VALT={'ABB-get':{pp:['gotten']},'ABC-get':{pp:['got']},'ABB-hang':{p:['hanged'],pp:['hanged']},'ABC-bear':{pp:['borne']},'ABC-am / is':{b:['am','is','be']},'ABC-are':{b:['be']}};
+/* 語音辨識常見同音字：唸對但被寫成別的字也算對 */
+const SOUND={read:['red','reed'],won:['one'],ate:['eight'],knew:['new','gnu'],rose:['rows','roes'],blew:['blue'],threw:['through','thru'],flew:['flu','flue'],made:['maid'],sent:['cent','scent'],heard:['herd'],rode:['road','rowed'],bore:['boar','boor'],born:['borne'],led:['lead'],lead:['lead','leed'],see:['sea','c'],seen:['scene'],meet:['meat'],hear:['here'],rung:['wrung'],ring:['wring'],sold:['soled'],told:['tolled'],write:['right','rite','wright'],know:['no'],known:['nown'],steal:['steel'],stole:['stol'],wear:['where','ware'],break:['brake'],buy:['by','bye'],bear:['bare'],sink:['sync','synch'],lain:['lane'],lay:['lei'],been:['bean','bin','ben'],caught:['cot','court'],taught:['taut','tot'],fought:['fort'],dreamt:['dreamed'],learnt:['learned'],smelled:['smelt'],spelled:['spelt'],lit:['lighted'],shone:['shown','shined'],shown:['shone'],thrown:['throne'],grown:['groan'],build:['billed'],sell:['cell'],light:['lite'],lie:['lye'],bite:['byte'],freeze:['frees','frieze'],choose:['chews'],find:['fined'],shoot:['chute'],paid:['payed'],do:['due','dew'],done:['dun'],dug:['doug'],fed:['fred'],hide:['hyde'],mean:['mien'],lose:['loose'],were:['whir']};
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const ICON_SPK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
+const ICON_MIC='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="12" rx="3" fill="currentColor"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>';
+
+let wrong=new Set(store.get('iv_wrong',[]).filter(id=>byId[id]));
+const saveWrong=()=>{store.set('iv_wrong',[...wrong]);$('#wrongN').textContent=wrong.size;renderLearnChips()};
+
+/* ---------- 發音播放 ---------- */
+const synth=window.speechSynthesis;let enVoice=null;
+function pickVoice(){if(!synth)return;const vs=synth.getVoices();enVoice=vs.find(v=>/en[-_]US/i.test(v.lang)&&/Samantha|Google|Aria|Jenny|Ava/i.test(v.name))||vs.find(v=>/en[-_]US/i.test(v.lang))||vs.find(v=>/^en/i.test(v.lang))||null}
+if(synth){pickVoice();try{synth.addEventListener('voiceschanged',pickVoice)}catch(e){}}
+function say(text){if(!synth)return;try{synth.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='en-US';if(enVoice)u.voice=enVoice;u.rate=.8;synth.speak(u)}catch(e){}}
+const sayV=v=>say(`${v.b.replace(' / ',', ')}. ${v.p}. ${v.pp}.`);
+
+/* ---------- 語音辨識支援檢查 ---------- */
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+const isLine=/\bLine\//i.test(navigator.userAgent);
+const isIOS=/iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const insecure=!window.isSecureContext;
+const srOK=!!SR&&!isLine&&!insecure;
+(function(){let t='';
+ if(isLine)t='你正在 LINE 內建瀏覽器中，網頁麥克風無法使用。建議點右上角「⋯」→「用預設瀏覽器開啟」；或在發音題用鍵盤上的麥克風語音輸入。';
+ else if(insecure&&SR)t='直接開啟檔案時無法使用網頁麥克風。請把網頁放到網站上（https）再開啟；或在發音題用鍵盤上的麥克風語音輸入。';
+ else if(!SR)t='這個瀏覽器不支援網頁語音辨識，發音題請用鍵盤上的麥克風語音輸入（建議改用 Chrome 或 Safari）。';
+ if(t){$('#bannerText').textContent=t;$('#banner').hidden=false}
+ $('#srNote').textContent=srOK?'發音題：看著三態依序唸出來，例如「teach, taught, taught」，系統會判斷每個字是否唸對。麥克風沒反應時，可以改用鍵盤上的語音輸入。':'目前瀏覽器不能直接用麥克風，發音題請切換成英文鍵盤，按鍵盤上的麥克風唸出三態。';
+})();
+
+/* ---------- 畫面切換 ---------- */
+function go(view){
+ ['learn','setup','quiz','result'].forEach(n=>$('#v-'+n).hidden=n!==view);
+ document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.go===view||(view!=='learn'&&b.dataset.go==='setup')?'true':'false'));
+ if(view!=='quiz')stopRec();
+ if(view==='setup')updatePool();
+ scrollTo(0,0);
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){if(b.dataset.go==='setup'&&Q&&!Q.done&&!$('#v-quiz').hidden)return;go(b.dataset.go)}});
+
+/* ---------- 學習 ---------- */
+let lg='all',q='',hide=false;
+function renderLearnChips(){
+ const opts=[['all','全部',V.length],...Object.keys(GN).map(g=>[g,GN[g],V.filter(v=>v.g===g).length]),['wrong','錯題本',wrong.size]];
+ $('#lgroups').innerHTML=opts.map(([k,t,n])=>`<button class="chip" data-lg="${k}" aria-pressed="${lg===k}">${t}<span class="n">${n}</span></button>`).join('');
+}
+function renderLearn(){
+ const list=V.filter(v=>(lg==='all'||(lg==='wrong'?wrong.has(v.id):v.g===lg))&&(!q||(v.b+' '+v.p+' '+v.pp+' '+v.zh).toLowerCase().includes(q)));
+ $('#list').innerHTML=list.length?list.map(v=>`<li class="row g-${v.g}" data-id="${esc(v.id)}"><span class="zh"><b>${GN[v.g]}</b>${esc(v.zh)}</span><span class="f">${esc(v.b)}</span><span class="f${hide?' hid':''}">${esc(v.p)}</span><span class="f${hide?' hid':''}">${esc(v.pp)}</span><button class="spk" aria-label="播放 ${esc(v.b)} 的三態">${ICON_SPK}</button></li>`).join(''):`<li class="empty">${lg==='wrong'?'錯題本是空的，考試答錯的字會出現在這裡。':'找不到符合的動詞'}</li>`;
+}
+$('#lgroups').addEventListener('click',e=>{const b=e.target.closest('[data-lg]');if(!b)return;lg=b.dataset.lg;renderLearnChips();renderLearn()});
+$('#search').addEventListener('input',e=>{q=e.target.value.trim().toLowerCase();renderLearn()});
+$('#hide').addEventListener('change',e=>{hide=e.target.checked;renderLearn()});
+$('#list').addEventListener('click',e=>{const row=e.target.closest('.row');if(!row)return;const v=byId[row.dataset.id];if(e.target.closest('.spk')){sayV(v);return}row.classList.toggle('show')});
+
+/* ---------- 考試設定 ---------- */
+const cfg=Object.assign({groups:['AAA','ABA','ABB','ABC'],mode:'spell',hint:'base',count:10,onlyWrong:false},store.get('iv_cfg',{}));
+$('#sgroups').innerHTML=Object.keys(GN).map(g=>`<label><input type="checkbox" value="${g}" ${cfg.groups.includes(g)?'checked':''}>${GN[g]}</label>`).join('');
+document.querySelector(`input[name=mode][value=${cfg.mode}]`).checked=true;
+document.querySelector(`input[name=hint][value=${cfg.hint}]`).checked=true;
+$('#count').value=cfg.count;$('#uname').value=cfg.name||'';$('#onlyWrong').checked=cfg.onlyWrong;$('#wrongN').textContent=wrong.size;
+function readCfg(){
+ cfg.groups=[...document.querySelectorAll('#sgroups input:checked')].map(i=>i.value);
+ cfg.mode=document.querySelector('input[name=mode]:checked').value;
+ cfg.hint=document.querySelector('input[name=hint]:checked').value;
+ cfg.onlyWrong=$('#onlyWrong').checked;
+ cfg.count=Math.max(1,parseInt($('#count').value,10)||1);
+ cfg.name=$('#uname').value.trim();
+ store.set('iv_cfg',cfg);
+}
+const poolOf=()=>V.filter(v=>cfg.groups.includes(v.g)&&(!cfg.onlyWrong||wrong.has(v.id)));
+function updatePool(){
+ readCfg();const n=poolOf().length;
+ $('#poolNote').textContent=n?`目前範圍共 ${n} 個動詞${cfg.count>n?`，題數超過時會重複出題`:''}。`:'目前範圍沒有動詞，請至少選一組。';
+ $('#start').disabled=!n;
+ $('#hintPanel').hidden=cfg.mode==='speak';
+}
+$('#v-setup').addEventListener('change',updatePool);
+$('#count').addEventListener('input',updatePool);
+document.querySelectorAll('[data-n]').forEach(b=>b.addEventListener('click',()=>{$('#count').value=b.dataset.n==='all'?poolOf().length||V.length:b.dataset.n;updatePool()}));
+$('#start').addEventListener('click',()=>{readCfg();startQuiz(poolOf(),cfg.count)});
+
+/* ---------- 考試 ---------- */
+let Q=null;
+function startQuiz(pool,count){
+ if(!pool.length)return;
+ let items=[];while(items.length<count)items=items.concat(shuffle(pool));items=items.slice(0,count);
+ items=items.map((v,i)=>({v,type:cfg.mode==='mix'?(Math.random()<.5?'spell':'speak'):cfg.mode}));
+ Q={items,i:0,score:0,res:[],pool,count,done:false};
+ go('quiz');renderQ();
+}
+function renderProg(){
+ $('#pnum').textContent=`${Q.i+1} / ${Q.items.length}`;
+ $('#pbar').style.width=(Q.i/Q.items.length*100)+'%';
+ $('#pscore').textContent=`答對 ${Q.score}`;
+}
+function renderQ(){renderProg();const it=Q.items[Q.i];it.type==='spell'?renderSpell(it):renderSpeak(it)}
+function finishItem(it,ok,detail){
+ Q.res.push({v:it.v,type:it.type,ok,detail});
+ if(ok){Q.score++;wrong.delete(it.v.id)}else wrong.add(it.v.id);
+ saveWrong();$('#pscore').textContent=`答對 ${Q.score}`;
+}
+function nextQ(){Q.i++;if(Q.i>=Q.items.length)showResult();else renderQ()}
+
+const normS=s=>s.toLowerCase().trim().replace(/\s*\/\s*/g,'/').replace(/\s+/g,' ');
+function accepts(v,k){let s=[v[k],...(ALT[v[k]]||[])];const o=VALT[v.id];if(o&&o[k])s=s.concat(o[k]);return s.map(normS)}
+
+function renderSpell(it){
+ const v=it.v,full=cfg.hint==='zh';
+ const keys=full?['b','p','pp']:['p','pp'];
+ const lab={b:'原形',p:'過去式',pp:'過去分詞'};
+ $('#qbox').innerHTML=`<div class="qcard g-${v.g}">
+  <div class="qtag">拼寫題 · ${GN[v.g]}</div>
+  <div class="qzh">${esc(v.zh)}</div>
+  <div class="fields">
+   ${full?'':`<label>原形<div class="given">${esc(v.b)}</div></label>`}
+   ${keys.map((k,i)=>`<label>${lab[k]}<input id="in-${k}" data-k="${k}" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="${i===keys.length-1?'done':'next'}"><span class="fix" id="fx-${k}"></span></label>`).join('')}
+  </div>
+  <div class="verdict" id="verdict"></div>
+  <div class="acts"><button class="ghost" id="listen" hidden>聽發音</button><button class="primary" id="check">送出</button></div>
+ </div>`;
+ const ins=keys.map(k=>$('#in-'+k));
+ setTimeout(()=>ins[0].focus(),50);
+ let checked=false;
+ function check(){
+  if(checked){nextQ();return}
+  checked=true;
+  const detail=keys.map(k=>{const inp=$('#in-'+k),val=normS(inp.value),ok=accepts(v,k).includes(val);
+   inp.classList.add(ok?'ok':'bad');inp.readOnly=true;
+   const fx=$('#fx-'+k);fx.textContent=ok?'正確':`正確答案：${v[k]}`;fx.classList.toggle('ok',ok);
+   return{k,ans:inp.value.trim(),ok}});
+  const ok=detail.every(d=>d.ok);
+  const vd=$('#verdict');vd.textContent=ok?'全部答對！':'再記一下正確拼法';vd.className='verdict '+(ok?'ok':'bad');
+  finishItem(it,ok,detail);
+  $('#listen').hidden=false;
+  $('#check').textContent=Q.i===Q.items.length-1?'看成績':'下一題';
+  $('#check').focus();
+  sayV(v);
+ }
+ ins.forEach((inp,i)=>inp.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();if(i<ins.length-1&&!checked)ins[i+1].focus();else check()}}));
+ $('#check').addEventListener('click',check);
+ $('#listen').addEventListener('click',()=>sayV(v));
+}
+
+/* 發音比對 */
+const DIG={'1':'one','2':'two','4':'for','8':'eight'};
+const normT=s=>s.toLowerCase().replace(/[’']/g,'').replace(/[^a-z0-9]+/g,' ').trim().split(' ').filter(Boolean).map(w=>DIG[w]||w);
+function soundSet(word){const s=new Set();word.split('/').map(w=>w.trim().toLowerCase()).forEach(w=>{s.add(w);(SOUND[w]||[]).forEach(x=>s.add(x));if(w==='am')s.add('im')});return s}
+function matchWords(targets,text){
+ const toks=normT(text),used=toks.map(()=>false);let ptr=0;
+ return targets.map(t=>{const acc=soundSet(t);let idx=-1;
+  for(let i=ptr;i<toks.length;i++)if(!used[i]&&acc.has(toks[i])){idx=i;break}
+  if(idx<0)for(let i=0;i<toks.length;i++)if(!used[i]&&acc.has(toks[i])){idx=i;break}
+  if(idx>=0){used[idx]=true;ptr=idx+1;return true}return false});
+}
+let rec=null,recOn=false,recTimer=0;
+function stopRec(){clearTimeout(recTimer);if(rec){try{rec.abort()}catch(e){}}rec=null;recOn=false}
+
+function renderSpeak(it){
+ const v=it.v,targets=[v.b,v.p,v.pp],MAX=3;let tries=0,done=false,failCount=0;
+ $('#qbox').innerHTML=`<div class="qcard g-${v.g}">
+  <div class="qtag">發音題 · ${GN[v.g]} · 最多 ${MAX} 次機會</div>
+  <div class="qzh">${esc(v.zh)}</div>
+  <div class="say3">${targets.map((t,i)=>`<span id="w${i}">${esc(t)}</span>`).join('')}</div>
+  <div class="center" ${srOK?'':'hidden'}><button class="mic" id="mic" aria-label="開始錄音">${ICON_MIC}</button></div>
+  <div class="heard" id="heard">${srOK?'按下麥克風，依序唸出三態':''}</div>
+  <button class="linkbtn" id="dictToggle" ${srOK?'':'hidden'}>麥克風沒反應？改用鍵盤語音輸入</button>
+  <div class="dict" id="dict" ${srOK?'hidden':''}>
+   <p>點下方輸入框，<b>切換成英文鍵盤</b>，按鍵盤上的 <b>麥克風</b> 唸出三態，再按「確認」。</p>
+   <div class="drow"><input id="dictIn" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" lang="en" placeholder="例如：teach taught taught" enterkeyhint="done"><button class="primary" id="dictGo">確認</button></div>
+  </div>
+  <div class="verdict" id="verdict"></div>
+  <div class="acts"><button class="ghost" id="demo">聽示範</button><button class="ghost" id="skip">跳過</button><button class="primary" id="next" hidden>${Q.i===Q.items.length-1?'看成績':'下一題'}</button></div>
+ </div>`;
+ const heard=$('#heard'),mic=$('#mic');
+ function judge(alts){
+  tries++;
+  let best=null,bestN=-1,bestT='';
+  alts.forEach(a=>{const m=matchWords(targets,a),n=m.filter(Boolean).length;if(n>bestN){bestN=n;best=m;bestT=a}});
+  best.forEach((ok,i)=>{$('#w'+i).className=ok?'ok':'bad'});
+  heard.innerHTML=`辨識到：<b>${esc(bestT||'（沒有聽到）')}</b>`;
+  const ok=best.every(Boolean);
+  if(ok||tries>=MAX){
+   done=true;const vd=$('#verdict');
+   vd.textContent=ok?(tries===1?'發音完全正確！':'唸對了！'):'沒關係，聽示範再練習';vd.className='verdict '+(ok?'ok':'bad');
+   finishItem(it,ok,{heard:bestT,tries});
+   mic.disabled=true;mic.style.opacity=.35;$('#dictIn').readOnly=true;$('#dictGo').disabled=true;$('#skip').hidden=true;$('#next').hidden=false;$('#next').focus();
+   if(!ok)sayV(v);
+  }else{
+   const vd=$('#verdict');vd.textContent=`紅色的字再唸一次（還有 ${MAX-tries} 次）`;vd.className='verdict bad';
+  }
+ }
+ mic.addEventListener('click',()=>{
+  if(done)return;
+  if(recOn){try{rec.stop()}catch(e){}return}
+  if(synth&&synth.speaking)synth.cancel();
+  let finalAlts=null,interim='',err='';
+  try{rec=new SR()}catch(e){heard.textContent='無法啟動語音辨識';return}
+  rec.lang='en-US';rec.interimResults=true;rec.maxAlternatives=5;rec.continuous=false;
+  rec.onresult=e=>{
+   const r=e.results;let anyFinal=false;interim='';
+   for(let i=0;i<r.length;i++){if(r[i].isFinal)anyFinal=true;interim+=(i?' ':'')+r[i][0].transcript}
+   heard.innerHTML=`聽到：<b>${esc(interim)}</b>`;
+   if(anyFinal){const alts=[];for(let j=0;j<5;j++){let s=[];for(let i=0;i<r.length;i++)s.push((r[i][j]||r[i][0]).transcript);alts.push(s.join(' '))}finalAlts=[...new Set(alts)]}
+  };
+  rec.onerror=e=>{err=e.error};
+  rec.onend=()=>{
+   clearTimeout(recTimer);recOn=false;mic.classList.remove('on');mic.setAttribute('aria-label','開始錄音');
+   const alts=finalAlts||(interim?[interim]:null);
+   if(alts){judge(alts);return}
+   const ERR={
+    'not-allowed':'麥克風權限被拒絕：請到瀏覽器的網站設定允許「麥克風」，再重新整理頁面。',
+    'service-not-allowed':isIOS?'iPhone 需要開啟聽寫：設定 → 一般 → 鍵盤 →「啟用聽寫」打開（也要允許 Safari 使用麥克風）。':'這個瀏覽器不允許語音辨識服務，請改用 Chrome 或 Safari。',
+    'audio-capture':'找不到麥克風，或麥克風正在被其他 App 使用（例如通話、錄音）。',
+    'network':'語音辨識需要網路連線到語音服務，請確認網路後再試。',
+    'no-speech':'沒有聽到聲音：按下後等按鈕閃動再開始唸，靠近手機大聲一點。',
+    'language-not-supported':'這個瀏覽器不支援英文語音辨識。'};
+   failCount++;
+   heard.textContent=(ERR[err]||'沒有聽到聲音，請再按一次麥克風並大聲唸出來。')+(err&&!ERR[err]?`（${err}）`:'');
+   if(failCount>=2||err==='not-allowed'||err==='service-not-allowed'||err==='audio-capture'){$('#dict').hidden=false;$('#dictToggle').hidden=true}
+  };
+  try{rec.start();recOn=true;mic.classList.add('on');mic.setAttribute('aria-label','停止錄音');heard.textContent='請開始唸…';recTimer=setTimeout(()=>{try{rec.stop()}catch(e){}},9000)}
+  catch(e){heard.textContent='無法啟動麥克風，請再試一次'}
+ });
+ $('#dictToggle').addEventListener('click',()=>{$('#dict').hidden=false;$('#dictToggle').hidden=true;$('#dictIn').focus()});
+ const dictGo=()=>{if(done)return;const t=$('#dictIn').value.trim();if(!t){$('#dictIn').focus();return}judge([t]);if(!done){$('#dictIn').value='';}};
+ $('#dictGo').addEventListener('click',dictGo);
+ $('#dictIn').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();dictGo()}});
+ $('#demo').addEventListener('click',()=>{if(!recOn)sayV(v)});
+ $('#skip').addEventListener('click',()=>{if(done)return;stopRec();done=true;finishItem(it,false,{heard:'（跳過）',tries});nextQ()});
+ $('#next').addEventListener('click',()=>{stopRec();nextQ()});
+}
+
+/* ---------- 成績 ---------- */
+function showResult(){
+ Q.done=true;stopRec();
+ const n=Q.res.length,pct=Math.round(Q.score/n*100);
+ $('#rpct').textContent=pct+'%';
+ $('#rtxt').textContent=`${n} 題答對 ${Q.score} 題`+(pct===100?'，太厲害了！':pct>=80?'，很棒！':pct>=60?'，再加油一點！':'，多練習幾次就會進步！');
+ const bad=Q.res.filter(r=>!r.ok);
+ $('#rwTitle').hidden=!bad.length;$('#retryWrong').hidden=!bad.length;
+ $('#rwrong').innerHTML=bad.map(r=>{const v=r.v;let s='';
+  if(r.type==='spell')s='拼寫：'+r.detail.filter(d=>!d.ok).map(d=>`<em>${esc(d.ans||'（空白）')}</em>`).join('、');
+  else s='發音：辨識到 <em>'+esc(r.detail.heard||'（沒有聽到）')+'</em>';
+  return`<li class="g-${v.g}" data-id="${esc(v.id)}"><div><div class="t">${esc(v.b)} · ${esc(v.p)} · ${esc(v.pp)}</div><div class="s">${esc(v.zh)}　${s}</div></div><button class="spk" aria-label="播放">${ICON_SPK}</button></li>`}).join('');
+ go('result');
+ $('#pbar').style.width='100%';
+ /* 組成要傳到 LINE 的成績文字 */
+ const d=new Date(),pad=x=>String(x).padStart(2,'0');
+ const when=`${d.getFullYear()}/${pad(d.getMonth()+1)}/${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+ const modeT={spell:'拼寫',speak:'發音',mix:'拼寫＋發音'}[cfg.mode];
+ const groupsT=[...new Set(Q.pool.map(v=>GN[v.g]))].join('、');
+ const badT=[...new Set(bad.map(r=>r.v.b))];
+ let url='';try{const u=new URL(location.href);u.searchParams.delete('openExternalBrowser');u.hash='';url=u.protocol.startsWith('http')?u.toString():''}catch(e){}
+ const msg=['【不規則動詞三態測驗】',
+  `姓名：${(cfg.name||'').trim()||'（未填）'}`,
+  `成績：${pct} 分（${n} 題答對 ${Q.score} 題）`,
+  `題型：${modeT}　範圍：${groupsT}`,
+  `時間：${when}`,
+  badT.length?`錯題：${badT.slice(0,15).join(', ')}${badT.length>15?' …':''}`:'全部答對！',
+  url?`一起來練習：${url}`:''].filter(Boolean).join('\n');
+ $('#lineShare').href='https://line.me/R/share?text='+encodeURIComponent(msg);
+}
+$('#rwrong').addEventListener('click',e=>{const b=e.target.closest('.spk');if(b)sayV(byId[b.closest('li').dataset.id])});
+$('#retryWrong').addEventListener('click',()=>{const seen=new Set(),pool=Q.res.filter(r=>!r.ok&&!seen.has(r.v.id)&&seen.add(r.v.id)).map(r=>r.v);startQuiz(pool,pool.length)});
+$('#again').addEventListener('click',()=>startQuiz(Q.pool,Q.count));
+
+renderLearnChips();renderLearn();
+
+/* ---------- 安裝成桌面 App ---------- */
+const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+let deferred=null;
+function showInstall(text,btn){if(standalone||store.get('iv_noinstall',false))return;$('#installText').textContent=text;$('#installBtn').hidden=!btn;$('#install').hidden=false}
+if(isLine)showInstall('請先點右上角「⋯」→「用預設瀏覽器開啟」，再加入主畫面。');
+else if(isIOS)showInstall(/CriOS|FxiOS|EdgiOS/.test(navigator.userAgent)?'請用 Safari 開啟此網址，按下方「分享」→「加入主畫面」。':'按下方（或上方）「分享」按鈕 →「加入主畫面」。');
+else showInstall('在瀏覽器選單（⋮）選「安裝應用程式」或「加到主畫面」。');
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;showInstall('一鍵安裝，桌面就有圖示，沒網路也能練習。',true)});
+$('#installBtn').addEventListener('click',async()=>{if(!deferred)return;deferred.prompt();try{await deferred.userChoice}catch(e){}deferred=null;$('#install').hidden=true});
+$('#installX').addEventListener('click',()=>{$('#install').hidden=true;store.set('iv_noinstall',true)});
+addEventListener('appinstalled',()=>{$('#install').hidden=true});
+if('serviceWorker' in navigator&&location.protocol.startsWith('http'))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+}
+</script>
+</body>
+</html>
